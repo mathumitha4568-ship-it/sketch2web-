@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sketch2Web – From Sketch to Web: Instant Code Generator</title>
+  <meta name="description" content="Turn hand-drawn UI sketches, wireframes, and screenshots into clean, responsive HTML, CSS, and JavaScript using AI Computer Vision.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+
+  <!-- Background Ambient Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- API Key Missing Alert Banner (Dynamic) -->
+  <div id="api-banner" class="api-banner hidden">
+    <div class="api-banner-content">
+      <span class="api-banner-icon">⚠️</span>
+      <div class="api-banner-text">
+        <strong>Google Gemini API Key Needed:</strong>
+        <span>Please add your <code>GEMINI_API_KEY</code> to the <code>.env</code> file in the project directory to enable live AI code generation.</span>
+      </div>
+      <button id="btn-api-help" class="btn-banner-action" type="button">How to Setup</button>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="#hero" class="nav-brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v8"></path>
+            <path d="m4.93 10.93 1.41 1.41"></path>
+            <path d="M2 18h2"></path>
+            <path d="M20 18h2"></path>
+            <path d="m19.07 10.93-1.41 1.41"></path>
+            <path d="M22 22H2"></path>
+            <path d="m8 22 4-10 4 10"></path>
+          </svg>
+        </div>
+        <span class="brand-title">Sketch<span class="gradient-text">2Web</span></span>
+        <span class="version-badge">v1.0 AI</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#hero" class="nav-link">Home</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#upload" class="nav-link">Upload</a>
+        <a href="#results" class="nav-link" id="nav-preview-link">Preview</a>
+      </div>
+
+      <div class="nav-actions">
+        <div id="api-status-pill" class="status-pill checking" title="Checking server AI status">
+          <span class="status-dot"></span>
+          <span class="status-text">Checking AI...</span>
+        </div>
+        <a href="#upload" class="btn btn-primary btn-sm">
+          <span>Get Started</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- 1. Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="sparkle">✨</span>
+          <span>Next-Gen Computer Vision to Web Code</span>
+        </div>
+        <h1 class="hero-title">
+          From Sketch to <span class="gradient-text">Website</span>
+        </h1>
+        <p class="hero-subtitle">
+          Turn your hand-drawn UI ideas into beautiful, responsive web interfaces using AI.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#upload" class="btn btn-primary btn-lg" id="hero-upload-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Upload Your Sketch</span>
+          </a>
+          <button type="button" class="btn btn-secondary btn-lg" id="hero-sample-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            <span>Explore Sample Sketches</span>
+          </button>
+        </div>
+
+        <div class="hero-features-chips">
+          <div class="chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Clean Semantic HTML5</span>
+          </div>
+          <div class="chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Responsive Modern CSS3</span>
+          </div>
+          <div class="chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Interactive Vanilla JS</span>
+          </div>
+          <div class="chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Automated Architecture Docs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. How It Works Section -->
+    <section id="how-it-works" class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Workflow</span>
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-desc">From napkin sketch to live interactive website in four effortless steps.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h3 class="step-title">Upload Sketch</h3>
+          <p class="step-text">Upload your hand-drawn drawing, paper wireframe, or mockup screenshot (PNG, JPG, WEBP) or paste from clipboard.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/></svg>
+          </div>
+          <h3 class="step-title">AI Analyzes Layout</h3>
+          <p class="step-text">Computer vision detects navbars, headers, cards, buttons, text blocks, forms, footers, spacing, and grid hierarchy.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3 class="step-title">Generate HTML/CSS/JS</h3>
+          <p class="step-text">Generates production-grade HTML5, mobile-ready CSS with media queries, and functional JavaScript interactions.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <div class="step-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3 class="step-title">Preview Website</h3>
+          <p class="step-text">Test the live sandboxed interactive preview across desktop, tablet, and mobile, copy code, or download project files.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Upload & Sample Sketches Section -->
+    <section id="upload" class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Generator</span>
+        <h2 class="section-title">Upload Your Wireframe or Sketch</h2>
+        <p class="section-desc">Drop your image below or test with one of our ready-to-use sample sketches.</p>
+      </div>
+
+      <!-- Quick Preset Sample Sketches Selection -->
+      <div class="samples-container">
+        <div class="samples-header">
+          <span class="samples-title">⚡ Or click a sample wireframe to test immediately:</span>
+        </div>
+        <div class="samples-grid">
+          <button type="button" class="sample-chip" data-sample="landing">
+            <span class="sample-badge">SaaS</span>
+            <span class="sample-name">Landing Page Wireframe</span>
+          </button>
+          <button type="button" class="sample-chip" data-sample="product">
+            <span class="sample-badge">E-Commerce</span>
+            <span class="sample-name">Product Card & Checkout</span>
+          </button>
+          <button type="button" class="sample-chip" data-sample="auth">
+            <span class="sample-badge">Form</span>
+            <span class="sample-name">Auth & Login Modal</span>
+          </button>
+          <button type="button" class="sample-chip" data-sample="dashboard">
+            <span class="sample-badge">Admin</span>
+            <span class="sample-name">Analytics Dashboard</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Upload Workspace Grid -->
+      <div class="upload-workspace">
+        <!-- Left: Upload Dropzone & Controls -->
+        <div class="upload-card">
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload sketch image drop zone">
+            <input type="file" id="file-input" class="file-input" accept="image/png, image/jpeg, image/jpg, image/webp" aria-label="Choose sketch file">
+            
+            <div id="dropzone-empty" class="dropzone-content">
+              <div class="upload-icon-circle">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <div class="dropzone-text">
+                <span class="dropzone-main">Drag and drop your sketch here</span>
+                <span class="dropzone-sub">or <button type="button" class="link-btn" id="browse-btn">browse your computer</button></span>
+                <span class="dropzone-paste-tip">💡 Tip: You can also press <kbd>Ctrl+V</kbd> to paste an image from clipboard</span>
+              </div>
+              <div class="format-tags">
+                <span class="tag">PNG</span>
+                <span class="tag">JPG</span>
+                <span class="tag">JPEG</span>
+                <span class="tag">WEBP</span>
+                <span class="tag tag-dim">Max 20MB</span>
+              </div>
+            </div>
+
+            <!-- Filled Image Preview State -->
+            <div id="dropzone-filled" class="preview-container hidden">
+              <div class="preview-img-wrap">
+                <img id="image-preview" src="" alt="Sketch Preview">
+                <button type="button" id="btn-remove-image" class="btn-remove" title="Remove image" aria-label="Remove image">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+              </div>
+              <div class="image-meta">
+                <div class="image-meta-info">
+                  <span id="image-name" class="meta-filename">sketch.png</span>
+                  <span id="image-stats" class="meta-stats">0 KB • 0x0 px</span>
+                </div>
+                <button type="button" id="btn-change-image" class="btn btn-outline btn-xs">Change Image</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Custom Prompt / Design Preferences -->
+          <div class="prompt-customizer">
+            <label for="custom-prompt-input" class="input-label">
+              <span>Additional Design Preferences (Optional)</span>
+              <span class="label-hint">e.g., "Use modern purple dark mode theme" or "Add a search filter bar"</span>
+            </label>
+            <input type="text" id="custom-prompt-input" class="text-input" placeholder="Leave empty for faithful sketch recreation or add specific instructions...">
+          </div>
+
+          <!-- Action Button -->
+          <div class="upload-action-wrap">
+            <button type="button" id="btn-generate" class="btn btn-primary btn-block btn-generate" disabled>
+              <div class="btn-generate-content">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="sparkle-icon">
+                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+                </svg>
+                <span id="generate-btn-text">Generate Website</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Real-time Component Checklist / Guide -->
+        <div class="recognition-guide-card">
+          <h3 class="guide-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>What Sketch2Web Detects</span>
+          </h3>
+          <p class="guide-subtitle">Our vision engine identifies structural elements and turns them into functional code:</p>
+          
+          <ul class="components-list">
+            <li>
+              <span class="comp-icon">🧭</span>
+              <div class="comp-info">
+                <strong>Navbars & Headers</strong>
+                <span>Brand logos, navigation menus, and call-to-actions</span>
+              </div>
+            </li>
+            <li>
+              <span class="comp-icon">🦸</span>
+              <div class="comp-info">
+                <strong>Hero Sections & Headings</strong>
+                <span>Primary value propositions and high-impact hero layouts</span>
+              </div>
+            </li>
+            <li>
+              <span class="comp-icon">🃏</span>
+              <div class="comp-info">
+                <strong>Cards & Grid Sections</strong>
+                <span>Feature matrices, product grids, testimonials, pricing tables</span>
+              </div>
+            </li>
+            <li>
+              <span class="comp-icon">📝</span>
+              <div class="comp-info">
+                <strong>Forms & Input Fields</strong>
+                <span>Text inputs, search boxes, submit buttons with validation</span>
+              </div>
+            </li>
+            <li>
+              <span class="comp-icon">🔘</span>
+              <div class="comp-info">
+                <strong>Interactive Buttons & States</strong>
+                <span>Click ripple animations, hover effects, modal triggers</span>
+              </div>
+            </li>
+            <li>
+              <span class="comp-icon">📱</span>
+              <div class="comp-info">
+                <strong>Responsive Breakpoints</strong>
+                <span>Mobile navigation drawer, fluid columns, adaptive spacing</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Loading State Section -->
+    <section id="loading-state" class="loading-section hidden" aria-live="polite">
+      <div class="loading-card">
+        <div class="loading-spinner-wrap">
+          <div class="radar-spinner"></div>
+          <div class="spinner-core">⚡</div>
+        </div>
+
+        <h3 class="loading-title">Analyzing your design...</h3>
+        <p class="loading-desc">Our vision AI is inspecting your sketch hierarchy and constructing clean frontend code.</p>
+
+        <!-- Progress Steps -->
+        <div class="progress-pipeline">
+          <div class="pipeline-step active" id="step-vision">
+            <span class="pipeline-bullet">1</span>
+            <span class="pipeline-label">Analyzing visual layout & components</span>
+          </div>
+          <div class="pipeline-step" id="step-html">
+            <span class="pipeline-bullet">2</span>
+            <span class="pipeline-label">Generating semantic HTML5</span>
+          </div>
+          <div class="pipeline-step" id="step-css">
+            <span class="pipeline-bullet">3</span>
+            <span class="pipeline-label">Styling responsive CSS3 & media queries</span>
+          </div>
+          <div class="pipeline-step" id="step-js">
+            <span class="pipeline-bullet">4</span>
+            <span class="pipeline-label">Injecting interactive JavaScript</span>
+          </div>
+          <div class="pipeline-step" id="step-docs">
+            <span class="pipeline-bullet">5</span>
+            <span class="pipeline-label">Compiling architecture documentation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Results & Interactive Preview Section -->
+    <section id="results" class="results-section hidden">
+      <div class="results-container">
+        <!-- Results Header & Stats -->
+        <div class="results-header-bar">
+          <div class="results-title-group">
+            <span class="results-badge">✨ Generated Website</span>
+            <h2 class="results-title">Your Live Website is Ready!</h2>
+          </div>
+          <div class="results-actions-top">
+            <button type="button" id="btn-generate-again" class="btn btn-outline btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+              <span>Generate Another Sketch</span>
+            </button>
+            <button type="button" id="btn-download-bundle" class="btn btn-primary btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download Project Bundle</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Studio Tabs Navigation -->
+        <div class="studio-card">
+          <div class="studio-nav">
+            <div class="studio-tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="preview" role="tab" aria-selected="true" aria-controls="tab-pane-preview">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Live Preview</span>
+              </button>
+              <button type="button" class="tab-btn" data-tab="html" role="tab" aria-selected="false" aria-controls="tab-pane-html">
+                <span class="tab-lang-badge html">HTML</span>
+                <span>HTML Code</span>
+              </button>
+              <button type="button" class="tab-btn" data-tab="css" role="tab" aria-selected="false" aria-controls="tab-pane-css">
+                <span class="tab-lang-badge css">CSS</span>
+                <span>CSS Code</span>
+              </button>
+              <button type="button" class="tab-btn" data-tab="js" role="tab" aria-selected="false" aria-controls="tab-pane-js">
+                <span class="tab-lang-badge js">JS</span>
+                <span>JavaScript</span>
+              </button>
+              <button type="button" class="tab-btn" data-tab="docs" role="tab" aria-selected="false" aria-controls="tab-pane-docs">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                <span>Documentation</span>
+              </button>
+            </div>
+
+            <!-- Tab Context Actions (Copy / Download) -->
+            <div class="studio-tab-actions">
+              <button type="button" id="btn-tab-copy" class="btn btn-outline btn-xs" title="Copy active code">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span id="tab-copy-label">Copy Code</span>
+              </button>
+              <button type="button" id="btn-tab-download" class="btn btn-outline btn-xs" title="Download active file">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span id="tab-download-label">Download</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab Content Panes -->
+          <div class="studio-body">
+
+            <!-- 1. LIVE PREVIEW PANE -->
+            <div id="tab-pane-preview" class="tab-pane active" role="tabpanel">
+              <!-- Viewport Switcher Toolbar -->
+              <div class="preview-toolbar">
+                <div class="viewport-controls">
+                  <button type="button" class="vp-btn active" data-viewport="desktop" title="Desktop View (100%)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    <span>Desktop</span>
+                  </button>
+                  <button type="button" class="vp-btn" data-viewport="tablet" title="Tablet View (768px)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    <span>Tablet (768px)</span>
+                  </button>
+                  <button type="button" class="vp-btn" data-viewport="mobile" title="Mobile View (375px)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    <span>Mobile (375px)</span>
+                  </button>
+                </div>
+
+                <div class="preview-quick-actions">
+                  <button type="button" id="btn-reload-preview" class="btn btn-ghost btn-xs" title="Refresh preview sandbox">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                    <span>Reload</span>
+                  </button>
+                  <button type="button" id="btn-popout-preview" class="btn btn-ghost btn-xs" title="Open preview in new browser window">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    <span>New Tab</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Sandboxed Preview Frame Container -->
+              <div class="preview-stage">
+                <div id="preview-frame-wrapper" class="preview-frame-wrapper viewport-desktop">
+                  <iframe id="preview-iframe" title="Generated Website Sandbox" sandbox="allow-scripts allow-modals allow-forms allow-same-origin"></iframe>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. HTML CODE PANE -->
+            <div id="tab-pane-html" class="tab-pane" role="tabpanel">
+              <div class="code-editor-header">
+                <span class="file-path">index.html</span>
+                <span id="html-lines-count" class="lines-counter">0 lines</span>
+              </div>
+              <div class="code-viewer-wrap">
+                <pre><code id="code-html" class="language-html"></code></pre>
+              </div>
+            </div>
+
+            <!-- 3. CSS CODE PANE -->
+            <div id="tab-pane-css" class="tab-pane" role="tabpanel">
+              <div class="code-editor-header">
+                <span class="file-path">style.css</span>
+                <span id="css-lines-count" class="lines-counter">0 lines</span>
+              </div>
+              <div class="code-viewer-wrap">
+                <pre><code id="code-css" class="language-css"></code></pre>
+              </div>
+            </div>
+
+            <!-- 4. JS CODE PANE -->
+            <div id="tab-pane-js" class="tab-pane" role="tabpanel">
+              <div class="code-editor-header">
+                <span class="file-path">script.js</span>
+                <span id="js-lines-count" class="lines-counter">0 lines</span>
+              </div>
+              <div class="code-viewer-wrap">
+                <pre><code id="code-js" class="language-javascript"></code></pre>
+              </div>
+            </div>
+
+            <!-- 5. DOCUMENTATION PANE -->
+            <div id="tab-pane-docs" class="tab-pane" role="tabpanel">
+              <div class="code-editor-header">
+                <span class="file-path">DOCUMENTATION.md</span>
+                <span class="lines-counter">Architecture Specs</span>
+              </div>
+              <div id="docs-content" class="docs-markdown-body">
+                <!-- Rendered Markdown -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Help / API Key Modal -->
+  <div id="api-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Configuring Your Google Gemini API Key</h3>
+        <button type="button" id="btn-close-modal" class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>To analyze sketches with Computer Vision, Sketch2Web connects to the Google Gemini Vision API.</p>
+        <ol class="modal-steps">
+          <li>Get a free Gemini API key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>.</li>
+          <li>Open the <code>.env</code> file in your <code>sketch2web/</code> project folder.</li>
+          <li>Add your key:
+            <pre><code>GEMINI_API_KEY=AIzaSyYourActualKeyHere...</code></pre>
+          </li>
+          <li>Save the <code>.env</code> file and restart the server (<code>node server.js</code>).</li>
+        </ol>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-modal-gotit" class="btn btn-primary btn-sm">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="brand-icon small">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m8 22 4-10 4 10"/><path d="M12 2v8"/></svg>
+        </div>
+        <span>Sketch2Web &copy; 2026 – Instant AI Code Generator</span>
+      </div>
+      <div class="footer-notes">
+        <span>Powered by Google Gemini Vision & Express.js</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

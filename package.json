@@ -1,0 +1,28 @@
+{
+  "name": "sketch2web",
+  "version": "1.0.0",
+  "description": "Sketch2Web – From Sketch to Web: Instant AI-powered Code Generator",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "sketch2web",
+    "ai",
+    "wireframe-to-code",
+    "gemini",
+    "html5",
+    "css3",
+    "javascript"
+  ],
+  "author": "Antigravity AI",
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^2.18.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
